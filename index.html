@@ -297,10 +297,10 @@ const LH = 1.5, PX2MM = 25.4 / 96;
 
 /* ---- 保存（このブラウザの中だけ） ---- */
 const KEY = 'renraku-print-v1';
-const DEF = { text: '', names: '', width: 90, count: null, dir: 'yoko', font: 'kyo', size: '12', line: 'solid' };
+const DEF = { text: '', names: '', width: 90, count: null, dir: 'yoko', font: 'kyo', size: '11', line: 'solid' };
 let S = Object.assign({}, DEF);
 try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) S = Object.assign({}, DEF, v); } catch (e) {}
-if (!['10.5', '11', '12', '13', '14'].includes(String(S.size))) S.size = '12';
+if (!['10.5', '11', '12', '13', '14'].includes(String(S.size))) S.size = '11';
 S.width = Math.max(50, Math.min(100, Math.round((+S.width || 90) / 5) * 5));
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
